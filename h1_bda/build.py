@@ -24,6 +24,7 @@ ENTRY_VA = 0x83C00020
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_INCLUDE = PROJECT_ROOT / "sdk" / "include"
 RESEARCH_INCLUDE = PROJECT_ROOT / "reverse" / "include"
+POWER_RUNTIME = PROJECT_ROOT / "sdk" / "src" / "h1_power.S"
 
 
 def _path_privacy_flags(work: Path) -> list[str]:
@@ -198,7 +199,7 @@ SECTIONS
 """,
             encoding="ascii",
         )
-        for index, source in enumerate(sources):
+        for index, source in enumerate([*sources, POWER_RUNTIME]):
             output_object = work / f"{index:03d}-{source.stem}.o"
             target_args = (
                 ["-EL", "-msoft-float"] if use_gnu else
