@@ -25,6 +25,7 @@ typedef struct {
     uint16_t (*wifi)(void *,uint8_t,const uint8_t *,unsigned,uint8_t *,unsigned *);
     /* Raw CRLF response fields, including duplicates, never silently truncated. */
     uint16_t (*headers)(void *,uint32_t,uint32_t,unsigned,uint8_t *,unsigned *,unsigned *);
+    uint16_t (*stream)(void *,uint8_t,const uint8_t *,unsigned,uint8_t *,unsigned *);
 } h1net_backend;
 typedef struct {
     h1net_backend backend;

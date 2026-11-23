@@ -65,7 +65,7 @@ def main():
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(build / name, destination)
         hashes[name] = hashlib.sha256(destination.read_bytes()).hexdigest()
-    manifest = dict(firmware="0.4.5", target="esp32s3", idf_commit=revision,
+    manifest = dict(firmware="0.4.6", target="esp32s3", idf_commit=revision,
                     hardware_verified=False, source_sha256=copied, files=hashes)
     (args.output / "build.json").write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf-8")
     print("Built and hashed firmware:", args.output.resolve())

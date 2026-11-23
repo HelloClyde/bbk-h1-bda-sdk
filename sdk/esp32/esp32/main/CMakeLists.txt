@@ -1,5 +1,5 @@
 idf_component_register(
-    SRCS "main.c" "h1net_http.c" "h1net_wifi.c" "h1net_usb.c" "h1net_audio.c"
+    SRCS "main.c" "h1net_http.c" "h1net_wifi.c" "h1net_usb.c" "h1net_audio.c" "h1net_tcp_backend.c"
          "../../common/h1net_wire.c" "../../common/h1net_server.c"
          "../../common/h1net_gzip.c"
          "../../common/h1net_wifi_config.c"

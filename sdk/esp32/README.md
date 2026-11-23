@@ -1,11 +1,12 @@
 # H1NET/1 · ESP32-S3 固件与工具
 
 完整实现位于 `common/`、`esp32/`、`h1/`，SDK 封装在 `h1_esp32.c`。
-当前固件版本为 **0.4.5**；本次导入不增加新闻、音乐或账号专用服务。
+当前固件版本为 **0.4.6**；本次导入不增加新闻、音乐或账号专用服务。
 
 先读 [板型/接线](../../docs/esp32-hardware.md) 和 [H1 API](../../docs/esp32.md)。
 固件提供 HTTP/HTTPS GET/POST、Range、gzip 解压、四任务有界接收、原始响应头、
-Wi-Fi 扫描/设置、校时、通用 AAC 解码和 H1Debug UART 隧道。
+Wi-Fi 扫描/设置、校时、通用 AAC 解码、原始 TCP 双流和 H1Debug UART 隧道。
+TCP API 与验证范围见 [TCP 流](../../docs/esp32-tcp.md)。
 
 ## 构建
 

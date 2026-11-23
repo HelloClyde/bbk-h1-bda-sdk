@@ -331,7 +331,7 @@ static uint16_t reset(void *unused)
     for(unsigned i=0;i<H1NET_MAX_JOBS;i++)if(jobs[i].worker_running){jobs[i].cancel=true;busy=true;}
     if(busy){give();return H1NET_BUSY;}
     for(unsigned i=0;i<H1NET_MAX_JOBS;i++)purge(&jobs[i]);
-    multiplex=false;give();return H1NET_OK;
+    multiplex=false;give();h1net_tcp_disconnected();return H1NET_OK;
 }
 static void status(void *unused,uint32_t out[6])
 {(void)unused;h1net_wifi_status(out);}
@@ -448,9 +448,9 @@ static uint16_t response_headers(void *unused,uint32_t id,uint32_t offset,unsign
     give();return H1NET_OK;
 }
 void h1net_http_backend(h1net_backend *out)
-{*out=(h1net_backend){NULL,reset,status,open_job,info,read_body,cancel_job,metadata,open_range,capabilities,release_job,open_background,audio_ready?compute:NULL,audio_ready?compute_reset:NULL,open_request,h1net_wifi_control,response_headers};}
+{*out=(h1net_backend){NULL,reset,status,open_job,info,read_body,cancel_job,metadata,open_range,capabilities,release_job,open_background,audio_ready?compute:NULL,audio_ready?compute_reset:NULL,open_request,h1net_wifi_control,response_headers,h1net_tcp_dispatch};}
 void h1net_http_disconnected(void)
 {
-    h1net_audio_close();
+    h1net_audio_close();h1net_tcp_disconnected();
     take();for(unsigned i=0;i<H1NET_MAX_JOBS;i++){jobs[i].cancel=true;jobs[i].retired=true;}give();
 }

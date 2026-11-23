@@ -293,7 +293,8 @@ static void info_reply(void)
     uint32_t status[6];h1net_wifi_status(status);
     cJSON *reply=cJSON_CreateObject();if(!reply)return;
     cJSON_AddStringToObject(reply,"protocol","H1CFG/1");cJSON_AddBoolToObject(reply,"ok",true);
-    cJSON_AddStringToObject(reply,"firmware","h1-wifi/0.4.5");
+    cJSON_AddStringToObject(reply,"firmware","h1-wifi/0.4.6");
+    cJSON_AddBoolToObject(reply,"tcp_stream",true);
     cJSON_AddStringToObject(reply,"target","esp32s3");
     h1wifi_status wireless;snapshot(&wireless);
     cJSON_AddStringToObject(reply,"ssid",wireless.saved);

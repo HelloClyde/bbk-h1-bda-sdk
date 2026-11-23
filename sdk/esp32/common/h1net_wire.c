@@ -1,6 +1,12 @@
 /* SPDX-License-Identifier: Apache-2.0
  * H1 ESP32 contributors. SDK import with copyright-holder authorization. */
 #include "h1net_wire.h"
+int h1net_tcp_valid_host(const uint8_t *p,unsigned n)
+{
+    if(!p||!n||n>253||p[0]=='.'||p[n-1]=='.')return 0;
+    for(unsigned i=0;i<n;++i)if(!((p[i]>='a'&&p[i]<='z')||(p[i]>='A'&&p[i]<='Z')||(p[i]>='0'&&p[i]<='9')||p[i]=='-'||p[i]=='.'))return 0;
+    return 1;
+}
 
 uint16_t h1net_u16(const uint8_t *p)
 { return (uint16_t)((unsigned)p[0] | ((unsigned)p[1]<<8)); }

@@ -34,6 +34,7 @@ size_t h1net_server_dispatch(h1net_server *s,const h1net_frame *r,uint8_t *out,s
         if(s->backend.request)words[3]|=H1NET_CAP_HTTP_REQUEST;
         if(s->backend.wifi)words[3]|=H1NET_CAP_WIFI_CONFIG;
         if(s->backend.headers)words[3]|=H1NET_CAP_HTTP_HEADERS;
+        if(s->backend.stream)words[3]|=H1NET_CAP_TCP_STREAM;
         for(unsigned i=0;i<4;i++)h1net_put32(data+i*4,words[i]);
         length=16;break;
     }
@@ -164,6 +165,11 @@ size_t h1net_server_dispatch(h1net_server *s,const h1net_frame *r,uint8_t *out,s
     case H1NET_HTTP_CANCEL:
         if(r->length!=4 || !h1net_u32(r->payload)){error=H1NET_INVALID;break;}
         error=s->backend.cancel(s->backend.context,h1net_u32(r->payload));break;
+    case H1NET_TCP_OPEN:case H1NET_TCP_INFO:case H1NET_TCP_WRITE:case H1NET_TCP_READ:case H1NET_TCP_CLOSE:
+        if(!s->backend.stream){error=H1NET_INVALID;break;}
+        error=s->backend.stream(s->backend.context,r->opcode,r->payload,r->length,data,&length);
+        if(length>H1NET_MAX_PAYLOAD){error=H1NET_INTERNAL;length=0;}
+        break;
     case H1NET_WIFI_SCAN:case H1NET_WIFI_PAGE:case H1NET_WIFI_STATUS:
     case H1NET_WIFI_CONNECT:case H1NET_WIFI_FORGET:case H1NET_WIFI_CANCEL:
         if(!s->backend.wifi){error=H1NET_INVALID;break;}
