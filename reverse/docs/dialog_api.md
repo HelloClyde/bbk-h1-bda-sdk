@@ -43,5 +43,6 @@ QEMU PID and uptime remained continuous. The verified subset has therefore
 been promoted to `sdk/include/h1_dialogs.h`; untested flags and result values
 remain research-only.
 
-Environment status: emulator-confirmed only. No true-H1 hardware execution has
-been performed.
+The original single-button probe above ran in the emulator. For later
+Yes/No layout and physical H1 results see the
+[verified message box API](../../docs/verified/message_box_api.md).

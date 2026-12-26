@@ -13,6 +13,14 @@ static h1_u32 node[6];
 static h1_pcm_stream stream;
 static short samples[32] __attribute__((aligned(32)));
 static short input[64];
+static const char body[]="Exit?", title[]="Game";
+static unsigned dialog_flags;
+static int dialog_result;
+static int message_box(h1_u32 parent,const char *message,const char *caption,h1_u32 flags)
+{
+    if (parent || message!=body || caption!=title || flags!=dialog_flags) return -1;
+    return dialog_result;
+}
 static int key_query(unsigned key) { ++queries[key];return keys[key]!=0; }
 static void *allocate(h1_size_t size) { ++allocation_calls;return size<=sizeof allocation ? allocation : 0; }
 static void release(void *p) { if (p==(void *)allocation) ++free_calls; }
@@ -56,6 +64,15 @@ __attribute__((section(".text.h1_bda_entry"),used)) int h1_bda_main(void)
     h1_u32 *code=(h1_u32 *)0x80008000,*touch=(h1_u32 *)0x80009000;
     *(void **)H1_RUNTIME_GUI_TABLE_SLOT=gui;*(void **)H1_RUNTIME_SYS_TABLE_SLOT=sys;
     *(void **)H1_RUNTIME_MEM_TABLE_SLOT=memory;
+    gui[0x2b8/4]=(void *)message_box;
+    dialog_flags=0x002;dialog_result=6;
+    CHECK(h1_message_box(0,body,title,H1_MB_YES_NO)==H1_MB_RESULT_YES);
+    dialog_flags=0x102;dialog_result=7;
+    CHECK(h1_message_box(0,body,title,H1_MB_YES_NO_DEFAULT_NO)==H1_MB_RESULT_NO);
+    dialog_result=2;
+    CHECK(h1_message_box(0,body,title,H1_MB_YES_NO_DEFAULT_NO)==H1_MB_RESULT_CANCEL);
+    dialog_result=6;
+    CHECK(h1_message_box(0,body,title,H1_MB_YES_NO_DEFAULT_NO)==H1_MB_RESULT_YES);
     memory[H1_MEM_ALLOC_OFFSET/4]=(void *)allocate;memory[H1_MEM_FREE_OFFSET/4]=(void *)release;
     CHECK(!h1_alloc_aligned(16,3) && !h1_alloc_aligned(0xffffffffu,32) && !allocation_calls);
     aligned=h1_alloc_aligned(32,32);CHECK(aligned && !((h1_u32)aligned&31));
